@@ -1,8 +1,8 @@
-# Avenger Match
+# Sixteen Avengers
 
 An unofficial fan quiz in English and Bahasa Indonesia. Answer forty statements and find out which Avenger is most like you.
 
-**Live:** https://wennyanto.github.io/sixteen-places/
+**Live:** https://wennyanto.github.io/sixteen-avengers/
 
 Forty statements give five scores. The first four choose the Avenger, and the last one shows the mood.
 

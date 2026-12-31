@@ -1,6 +1,6 @@
 export default {
   ui: {
-    title: "Avenger Match: kamu Avenger yang mana?",
+    title: "Sixteen Avengers: kamu Avenger yang mana?",
     description: "Jawab 40 pernyataan mudah dan cari tahu Avenger mana yang paling mirip kamu. Kuis penggemar tidak resmi.",
     skip: "Langsung ke isi", nav: "Utama", language: "Bahasa",
     test: "Tes", heroes: "Avengers", about: "Cara kerja",

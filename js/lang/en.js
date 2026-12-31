@@ -1,6 +1,6 @@
 export default {
   ui: {
-    title: "Avenger Match: which Avenger are you?",
+    title: "Sixteen Avengers: which Avenger are you?",
     description: "Answer 40 easy statements and find out which Avenger is most like you. An unofficial fan quiz.",
     skip: "Skip to content", nav: "Main", language: "Language",
     test: "Test", heroes: "Avengers", about: "How it works",

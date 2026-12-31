@@ -277,7 +277,7 @@ async function savePostcard(scores, code) {
   }
   ctx.fillText(line, 72, y);
   ctx.fillStyle = "#ffc83d"; ctx.font = "600 36px 'Fredoka'";
-  ctx.fillText(`${code}, Avenger Match`, 72, 1290);
+  ctx.fillText(`${code}, Sixteen Avengers`, 72, 1290);
   const blob = await new Promise((ok, no) => canvas.toBlob((b) => (b ? ok(b) : no(new Error("no image"))), "image/png"));
   const a = Object.assign(document.createElement("a"), { href: URL.createObjectURL(blob), download: `${pl.name.toLowerCase().replaceAll(" ", "-")}.png` });
   a.click();
@@ -345,7 +345,7 @@ function render() {
   document.querySelectorAll("header nav a").forEach((a) => {
     a.getAttribute("href") === `#/${name}` ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current");
   });
-  document.title = name ? `${main.querySelector("h1").textContent} | Avenger Match` : t().ui.title;
+  document.title = name ? `${main.querySelector("h1").textContent} | Sixteen Avengers` : t().ui.title;
 }
 
 function route() {
