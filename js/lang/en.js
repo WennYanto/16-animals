@@ -4,7 +4,7 @@ export default {
     description: "Answer 40 easy statements and meet your animal. Which of the 16 cute animals are you?",
     skip: "Skip to content", nav: "Main", language: "Language",
     test: "Test", animals: "Animals", about: "How it works",
-    footNote: "Made for fun. Not a medical or psychology test.", footLink: "Scoring, privacy and credits",
+    madeBy: "Created by Wenn", footNote: "Made for fun. Not a medical or psychology test.", footLink: "Scoring, privacy and credits",
 
     heroTitle: "Hi! Which animal are you?",
     heroText: "Answer 40 easy statements. The magic egg cracks a little with your answers, and at the end your animal comes out!",

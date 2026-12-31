@@ -4,7 +4,7 @@ export default {
     description: "Jawab 40 pernyataan mudah dan temui hewanmu. Kamu yang mana dari 16 hewan imut ini?",
     skip: "Langsung ke isi", nav: "Utama", language: "Bahasa",
     test: "Tes", animals: "Hewan", about: "Cara kerja",
-    footNote: "Dibuat untuk bersenang-senang. Bukan tes medis atau psikologi.", footLink: "Penilaian, privasi, dan kredit",
+    madeBy: "Dibuat oleh Wenn", footNote: "Dibuat untuk bersenang-senang. Bukan tes medis atau psikologi.", footLink: "Penilaian, privasi, dan kredit",
 
     heroTitle: "Hai! Kamu hewan yang mana?",
     heroText: "Jawab 40 pernyataan mudah. Telur ajaibnya retak sedikit demi sedikit saat kamu menjawab, dan di akhir tes hewanmu keluar!",
