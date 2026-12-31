@@ -14,11 +14,16 @@ export function score(answers) {
   return Object.fromEntries(IDS.map((id) => [id, Math.round(50 + (50 * sum[id]) / max[id])]));
 }
 
-// An exact 50 has to land somewhere, so it goes to the `hi` pole.
-// The result page tells the reader when a scale is this close.
+// An exact 50 has to land somewhere. Ties go to I, N, F and P, the rule the MBTI used
+// when its scores were simple sums. The result page says when a scale is this close.
+export const letter = (axis, value) => (value > 50 ? axis.hi : value < 50 ? axis.lo : axis.tie);
+
 export function codeOf(scores) {
-  return AXES.slice(0, 4).map((a) => (scores[a.id] >= 50 ? a.hi : a.lo)).join("");
+  return AXES.slice(0, 4).map((a) => letter(a, scores[a.id])).join("");
 }
+
+// The type with its confidence letter, such as INFJ-T.
+export const fullCodeOf = (scores) => codeOf(scores) + letter(AXES[4], scores.w);
 
 export function scoresOf(code, strength = 100) {
   const out = { w: 78 };

@@ -82,8 +82,8 @@ export const ANIMALS = {
 
 /* ---------- backgrounds ---------- */
 
-const BG = { NT: ["#cdc7f7", "#dcd8fb"], NF: ["#b3e6d3", "#c8eee0"], ST: ["#ffdcae", "#ffe8c8"], SF: ["#ffc9d8", "#ffdbe5"], none: ["#cbe6fb", "#dcf0fd"] };
-const teamId = (code) => (code[1] === "N" ? "N" + code[2] : "S" + code[2]);
+const BG = { NT: ["#cdc7f7", "#dcd8fb"], NF: ["#b3e6d3", "#c8eee0"], SJ: ["#ffdcae", "#ffe8c8"], SP: ["#ffc9d8", "#ffdbe5"], none: ["#cbe6fb", "#dcf0fd"] };
+const teamId = (code) => (code[1] === "N" ? "N" + code[2] : "S" + code[3]);
 export const teamColor = (code) => BG[teamId(code)][0];
 const f = (v) => Math.round(v * 10) / 10;
 

@@ -7,7 +7,7 @@
   --display: "Fredoka", "Trebuchet MS", sans-serif; --body: "Nunito", system-ui, sans-serif;
   color-scheme: light;
 }
-.fam-NT { --fam: #5b4cc4; } .fam-NF { --fam: #15745f; } .fam-ST { --fam: #b0451f; } .fam-SF { --fam: #a82a5a; }
+.fam-NT { --fam: #5b4cc4; } .fam-NF { --fam: #15745f; } .fam-SJ { --fam: #b0451f; } .fam-SP { --fam: #a82a5a; }
 
 *, *::before, *::after { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 500 1.125rem/1.6 var(--body); }

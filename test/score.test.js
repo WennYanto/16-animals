@@ -4,7 +4,7 @@ import { AXES, QUESTIONS, PER_PAGE, SCALE } from "../js/questions.js";
 import { FAMILIES, CODES as codes } from "../js/teams.js";
 import { LANGS } from "../js/i18n.js";
 import { ANIMALS, stage, mystery } from "../js/animals.js";
-import { score, codeOf, scoresOf, encode, decode, flip, closeCalls } from "../js/score.js";
+import { score, codeOf, fullCodeOf, scoresOf, encode, decode, flip, closeCalls } from "../js/score.js";
 
 const all = (fn) => Object.fromEntries(QUESTIONS.map((q) => [q.id, fn(q)]));
 
@@ -16,6 +16,27 @@ test("statements are balanced across scales, directions and pages", () => {
 
 test("agreeing with everything lands exactly in the middle", () => {
   assert.deepEqual(score(all(() => 3)), { e: 50, n: 50, t: 50, j: 50, w: 50 });
+});
+
+test("scores match a textbook 1 to 7 sum with reversed statements flipped", () => {
+  for (let k = 0; k < 500; k++) {
+    const answers = all((q) => ((q.id * 31 + k * 17 + ((k * q.id) % 11)) % 7) - 3), s = score(answers);
+    for (const a of AXES) {
+      const raw = QUESTIONS.filter((q) => q.axis === a.id).reduce((sum, q) => sum + (q.dir > 0 ? answers[q.id] + 4 : 4 - answers[q.id]), 0);
+      assert.equal(s[a.id], Math.round(((raw - 8) / 48) * 100));
+    }
+  }
+});
+
+test("ties go to INFP, and confidence adds a letter without changing the animal", () => {
+  assert.equal(codeOf(score({})), "INFP");
+  const s = { e: 20, n: 80, t: 20, j: 80, w: 90 };
+  assert.equal(fullCodeOf(s), "INFJ-A"); assert.equal(fullCodeOf({ ...s, w: 10 }), "INFJ-T");
+  assert.equal(codeOf(s), codeOf({ ...s, w: 10 }));
+});
+
+test("teams follow the four Roles: NT, NF, SJ and SP", () => {
+  for (const fam of FAMILIES) for (const c of fam.codes) assert.equal(c[1] === "N" ? c[1] + c[2] : c[1] + c[3], fam.id);
 });
 
 test("all sixteen animals are reachable by answering", () => {

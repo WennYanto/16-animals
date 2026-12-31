@@ -4,7 +4,9 @@ A cute personality test in English and Bahasa Indonesia. Answer forty statements
 
 **Live:** https://wennyanto.github.io/16-animals/
 
-Forty statements give five scores. The first four choose the animal, and the last one shows the mood.
+Forty statements give five scores. The first four choose the animal, and the last one adds -A or -T to the type.
+
+Each score uses eight statements, four in each direction. Answers run from -3 to 3, reversed statements are flipped, and the sum is stretched to 0 to 100. Exact ties go to I, N, F and P.
 
 | Score | One side | Other side |
 | --- | --- | --- |
@@ -12,7 +14,7 @@ Forty statements give five scores. The first four choose the animal, and the las
 | Focus | Ideas (N) | Facts (S) |
 | Choices | Head (T) | Heart (F) |
 | Plans | Planned (J) | Free (P) |
-| Mood | Calm | Changing |
+| Confidence | Confident (-A) | Sensitive (-T) |
 
 ## Run it
 

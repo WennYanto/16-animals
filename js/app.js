@@ -1,5 +1,5 @@
 import { AXES, QUESTIONS, PER_PAGE, SCALE } from "./questions.js";
-import { score, codeOf, encode, decode, flip, closeCalls } from "./score.js";
+import { score, codeOf, fullCodeOf, encode, decode, flip, closeCalls } from "./score.js";
 import { FAMILIES, CODES } from "./teams.js";
 import { t, lang, setLang } from "./i18n.js";
 import { face } from "./face.js";
@@ -16,6 +16,9 @@ const store = {
   set(key, value) { try { localStorage.setItem("sp." + key, JSON.stringify(value)); } catch { /* not saved */ } },
 };
 
+// Raise this when statements change, so a half-finished test never mixes old and new ones.
+const STATEMENTS = 2;
+if (store.get("statements", 1) !== STATEMENTS) { store.set("answers", {}); store.set("page", 0); store.set("statements", STATEMENTS); }
 let answers = store.get("answers", {});
 let page = store.get("page", 0);
 let cleanup = () => {};
@@ -235,7 +238,7 @@ function result(raw) {
     <div class="hero-page-art">${animalArt(code)}</div>
     <div class="wrap hero-page-title"><p>${mine ? ui.mine : ui.shared}</p>
       <h1 tabindex="-1">${pl.name}</h1><p class="line">${pl.line}</p>
-      <p class="meta"><span class="code">${code}</span> ${ui.meta(scores.w >= 50, t().families[familyOf(code).id][0])}</p>
+      <p class="meta"><span class="code">${fullCodeOf(scores)}</span> ${ui.meta(scores.w >= 50, t().families[familyOf(code).id][0])}</p>
       <p class="actions">${mine
         ? `<button class="btn copy">${ui.copy}</button><button class="btn quiet save">${ui.save}</button><a class="btn quiet" href="#/test">${ui.retake}</a>`
         : `<a class="btn" href="#/test">${ui.findOwn}</a>`}</p><p class="status" role="status"></p></div>
@@ -245,7 +248,7 @@ function result(raw) {
       const v = scores[a.id], hi = v >= 50, side = pole(a, v), pct = hi ? v : 100 - v;
       return `<div class="bar"><h3>${axisText(a).name} <b>${v === 50 ? ui.middle : `${pct}% ${lower(side.label)}`}</b></h3>
         <div class="bar-track"><i style="left:${Math.min(v, 50)}%;width:${Math.abs(v - 50)}%"></i><u style="left:${v}%"></u></div>
-        <div class="ends"><span>${axisText(a).lo.label}</span><span>${axisText(a).hi.label}</span></div><p>${side.text}</p></div>`;
+        <div class="ends"><span>${axisText(a).lo.label}</span><span>${axisText(a).hi.label}</span></div><p>${v === 50 ? ui.middleText : side.text}</p></div>`;
     }).join("")}
     ${close.length ? `<p class="note">${close.map(({ axis, index }) => ui.close(lower(axisText(axis).name), `<a href="${animalUrl(flip(code, index))}">${t().animals[flip(code, index)].name}</a>`)).join(" ")}</p>` : ""}</div>
   </section>${profile(code)}`;
@@ -283,7 +286,7 @@ async function savePostcard(scores, code) {
   }
   ctx.fillText(line, 72, y);
   ctx.fillStyle = "#ffc83d"; ctx.font = "600 36px 'Fredoka'";
-  ctx.fillText(`${code}, 16 Animals`, 72, 1290);
+  ctx.fillText(`${fullCodeOf(scores)}, 16 Animals`, 72, 1290);
   const blob = await new Promise((ok, no) => canvas.toBlob((b) => (b ? ok(b) : no(new Error("no image"))), "image/png"));
   const a = Object.assign(document.createElement("a"), { href: URL.createObjectURL(blob), download: `${pl.name.toLowerCase().replaceAll(" ", "-")}.png` });
   a.click();

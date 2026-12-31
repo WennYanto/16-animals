@@ -1,10 +1,10 @@
-// Five scales. The words for them live in js/lang. A score of 100 is fully the `hi` pole, 0 is fully the `lo` pole.
+// Five scales, each a line with "neutral" in the middle. The words for them live in js/lang. A score of 100 is fully the `hi` pole, 0 is fully the `lo` pole.
 export const AXES = [
-  { id: "e", hi: "E", lo: "I" },
-  { id: "n", hi: "N", lo: "S" },
-  { id: "t", hi: "T", lo: "F" },
-  { id: "j", hi: "J", lo: "P" },
-  { id: "w", hi: "", lo: "" }, // shows the mood, adds no letter
+  { id: "e", hi: "E", lo: "I", tie: "I" },
+  { id: "n", hi: "N", lo: "S", tie: "N" },
+  { id: "t", hi: "T", lo: "F", tie: "F" },
+  { id: "j", hi: "J", lo: "P", tie: "P" },
+  { id: "w", hi: "-A", lo: "-T", tie: "-A" }, // confidence: added to the type (INFJ-T), never changes the animal
 ];
 
 // [axis, direction], in the same order as `questions` in js/lang. Direction 1 means agreeing moves you toward `hi`.
