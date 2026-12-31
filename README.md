@@ -1,10 +1,10 @@
-# Sixteen Heroes
+# Avenger Match
 
-A cute personality test in English and Bahasa Indonesia. Answer forty statements and meet one of sixteen little heroes.
+An unofficial fan quiz in English and Bahasa Indonesia. Answer forty statements and find out which Avenger is most like you.
 
 **Live:** https://wennyanto.github.io/sixteen-places/
 
-Forty statements give five scores. The first four choose the hero, and the last one shows the mood.
+Forty statements give five scores. The first four choose the Avenger, and the last one shows the mood.
 
 | Score | One side | Other side |
 | --- | --- | --- |
@@ -29,7 +29,7 @@ npm test    # needs Node 20 or later
 - `js/questions.js`: which score each statement changes, in the same order as the words
 - `js/teams.js`: the four teams
 - `js/score.js`: scoring and result links
-- `js/heroes.js`, `js/face.js`: the drawings
+- `js/heroes.js`, `js/face.js`: the stickers and backgrounds
 - `js/app.js`: pages and routing
 
 The site follows the visitor's browser language until they pick one. `npm test` fails if a translation is missing.
@@ -38,6 +38,8 @@ GitHub Pages serves the `main` branch, so pushing to `main` publishes the site.
 
 ## Credits
 
-Made for fun, and not scientifically validated. Inspired by the four-letter type tradition. Not affiliated with 16Personalities, NERIS Analytics or The Myers-Briggs Company. The heroes, statements and descriptions are original.
+Made for fun, and not scientifically validated. Inspired by the four-letter type tradition. Not affiliated with 16Personalities, NERIS Analytics or The Myers-Briggs Company. 
+
+Character names belong to Marvel. This project is not connected to, made by or approved by Marvel or Disney, and it does not use their artwork. The statements, descriptions and stickers are original.
 
 Fonts: Fredoka and Nunito, under the SIL Open Font License (see `fonts/`).

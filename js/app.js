@@ -28,7 +28,7 @@ const heroUrl = (code) => `#/hero/${code.toLowerCase()}`;
 
 function card(code, note = "", tag = "h3") {
   return `<a class="card fam-${familyOf(code).id}" href="${heroUrl(code)}">
-    <span class="card-art">${stage([340, 310], [[code, 170, 292, 0.98]])}</span>
+    <span class="card-art">${stage([340, 310], [[code, 170, 292, 0.98, t().heroes[code].name]])}</span>
     <${tag}>${t().heroes[code].name}</${tag}><span class="code">${code}</span><p>${note || t().heroes[code].line}</p></a>`;
 }
 
@@ -61,7 +61,7 @@ function home() {
     <h2>${ui.regionsTitle}</h2><p class="lede">${ui.regionsText}</p>
     <div class="regions">${FAMILIES.map((fam) => `
       <article class="region fam-${fam.id}">
-        <div class="region-art">${stage([680, 320], fam.codes.map((c, i) => [c, 100 + i * 160, 296, 0.86]), { cx: 340 })}</div>
+        <div class="region-art">${stage([680, 320], fam.codes.map((c, i) => [c, 100 + i * 160, 326, 0.86]), { cx: 340 })}</div>
         <h3>${t().families[fam.id][0]}</h3><p>${t().families[fam.id][1]}</p>
         <ul>${fam.codes.map((c) => `<li><a href="${heroUrl(c)}">${t().heroes[c].name}</a> <span class="code">${c}</span></li>`).join("")}</ul>
       </article>`).join("")}</div>
@@ -77,7 +77,7 @@ function home() {
     const code = codeOf(mix);
     if (code === last) return;
     last = code;
-    art.innerHTML = narrow.matches ? stage([390, 400], [[code, 195, 372, 1.2]]) : stage([1200, 600], [[code, 850, 560, 1.7]]);
+    art.innerHTML = narrow.matches ? stage([390, 400], [[code, 195, 378, 1.25, t().heroes[code].name]]) : stage([1200, 600], [[code, 860, 540, 1.7, t().heroes[code].name]]);
     main.querySelector(".hero").style.background = teamColor(code);
     name.innerHTML = `<a href="${heroUrl(code)}">${t().heroes[code].name}</a> <span class="code">${code}</span>`;
   };
@@ -215,7 +215,7 @@ function profile(code) {
       }).join("")}</div></section>`;
 }
 
-const heroArt = (code) => stage(narrow.matches ? [390, 330] : [1200, 420], [[code, narrow.matches ? 195 : 600, narrow.matches ? 312 : 396, narrow.matches ? 1.05 : 1.3]], { label: t().heroes[code].name });
+const heroArt = (code) => stage(narrow.matches ? [390, 330] : [1200, 420], [[code, narrow.matches ? 195 : 600, narrow.matches ? 312 : 396, narrow.matches ? 1.05 : 1.3, t().heroes[code].name]], { label: t().heroes[code].name });
 
 function result(raw) {
   const scores = decode(raw);
@@ -257,7 +257,7 @@ function result(raw) {
 
 async function savePostcard(scores, code) {
   const W = 1080, H = 1350, artH = 960, pl = t().heroes[code];
-  const svg = stage([675, 600], [[code, 337, 560, 1.85]], { size: `width="${W}" height="${artH}"` });
+  const svg = stage([675, 600], [[code, 337, 740, 2.35]], { size: `width="${W}" height="${artH}"` });
   const img = new Image();
   img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
   await img.decode();
@@ -277,7 +277,7 @@ async function savePostcard(scores, code) {
   }
   ctx.fillText(line, 72, y);
   ctx.fillStyle = "#ffc83d"; ctx.font = "600 36px 'Fredoka'";
-  ctx.fillText(`${code}, Sixteen Heroes`, 72, 1290);
+  ctx.fillText(`${code}, Avenger Match`, 72, 1290);
   const blob = await new Promise((ok, no) => canvas.toBlob((b) => (b ? ok(b) : no(new Error("no image"))), "image/png"));
   const a = Object.assign(document.createElement("a"), { href: URL.createObjectURL(blob), download: `${pl.name.toLowerCase().replaceAll(" ", "-")}.png` });
   a.click();
@@ -345,7 +345,7 @@ function render() {
   document.querySelectorAll("header nav a").forEach((a) => {
     a.getAttribute("href") === `#/${name}` ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current");
   });
-  document.title = name ? `${main.querySelector("h1").textContent} | Sixteen Heroes` : t().ui.title;
+  document.title = name ? `${main.querySelector("h1").textContent} | Avenger Match` : t().ui.title;
 }
 
 function route() {
