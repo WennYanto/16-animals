@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { AXES, QUESTIONS, PER_PAGE, SCALE } from "../js/questions.js";
 import { FAMILIES, CODES as codes } from "../js/teams.js";
 import { LANGS } from "../js/i18n.js";
-import { STICKERS, stage, mystery } from "../js/heroes.js";
+import { ANIMALS, stage, mystery } from "../js/animals.js";
 import { score, codeOf, scoresOf, encode, decode, flip, closeCalls } from "../js/score.js";
 
 const all = (fn) => Object.fromEntries(QUESTIONS.map((q) => [q.id, fn(q)]));
@@ -18,7 +18,7 @@ test("agreeing with everything lands exactly in the middle", () => {
   assert.deepEqual(score(all(() => 3)), { e: 50, n: 50, t: 50, j: 50, w: 50 });
 });
 
-test("all sixteen results are reachable by answering", () => {
+test("all sixteen animals are reachable by answering", () => {
   const seen = new Set();
   for (const code of codes) {
     const want = scoresOf(code);
@@ -40,10 +40,10 @@ test("neighbors differ by one letter and close calls are sorted", () => {
   assert.deepEqual(closeCalls({ e: 55, n: 90, t: 48, j: 44, w: 50 }).map((c) => c.axis.id), ["t", "e", "j"]);
 });
 
-test("every type has a clean sticker", () => {
+test("every animal has a clean drawing", () => {
   assert.equal(new Set(codes).size, 16);
-  assert.deepEqual(Object.keys(STICKERS).sort(), [...codes].sort());
-  for (const code of codes) assert.doesNotMatch(stage([340, 310], [[code, 170, 292, 1, "Two Words"]]), /NaN|undefined/);
+  assert.deepEqual(Object.keys(ANIMALS).sort(), [...codes].sort());
+  for (const code of codes) assert.doesNotMatch(stage([340, 310], [[code, 170, 292, 1]]), /NaN|undefined/);
   for (const energy of [0, 0.5, 1]) assert.doesNotMatch(mystery([480, 760], 240, 600, 1.4, energy), /NaN|undefined/);
 });
 
@@ -58,7 +58,7 @@ test("both languages are complete and match", () => {
     assert.equal(l.questions.length, QUESTIONS.length);
     assert.equal(new Set(l.questions).size, QUESTIONS.length);
     assert.equal(l.scale.length, SCALE.length);
-    assert.deepEqual(Object.keys(l.heroes).sort(), [...codes].sort());
+    assert.deepEqual(Object.keys(l.animals).sort(), [...codes].sort());
     assert.deepEqual(Object.keys(l.axes), AXES.map((a) => a.id));
   }
 });

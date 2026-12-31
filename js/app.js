@@ -3,7 +3,7 @@ import { score, codeOf, encode, decode, flip, closeCalls } from "./score.js";
 import { FAMILIES, CODES } from "./teams.js";
 import { t, lang, setLang } from "./i18n.js";
 import { face } from "./face.js";
-import { stage, mystery, teamColor } from "./heroes.js";
+import { stage, mystery, teamColor } from "./animals.js";
 
 const main = document.querySelector("main");
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
@@ -24,12 +24,12 @@ const familyOf = (code) => FAMILIES.find((fam) => fam.codes.includes(code));
 const axisText = (axis) => t().axes[axis.id];
 const pole = (axis, score) => axisText(axis)[score >= 50 ? "hi" : "lo"];
 const lower = (text) => text.toLocaleLowerCase(lang);
-const heroUrl = (code) => `#/hero/${code.toLowerCase()}`;
+const animalUrl = (code) => `#/animal/${code.toLowerCase()}`;
 
 function card(code, note = "", tag = "h3") {
-  return `<a class="card fam-${familyOf(code).id}" href="${heroUrl(code)}">
-    <span class="card-art">${stage([340, 310], [[code, 170, 292, 0.98, t().heroes[code].name]])}</span>
-    <${tag}>${t().heroes[code].name}</${tag}><span class="code">${code}</span><p>${note || t().heroes[code].line}</p></a>`;
+  return `<a class="card fam-${familyOf(code).id}" href="${animalUrl(code)}">
+    <span class="card-art">${stage([340, 310], [[code, 170, 292, 0.92]])}</span>
+    <${tag}>${t().animals[code].name}</${tag}><span class="code">${code}</span><p>${note || t().animals[code].line}</p></a>`;
 }
 
 /* ---------- home ---------- */
@@ -61,9 +61,9 @@ function home() {
     <h2>${ui.regionsTitle}</h2><p class="lede">${ui.regionsText}</p>
     <div class="regions">${FAMILIES.map((fam) => `
       <article class="region fam-${fam.id}">
-        <div class="region-art">${stage([680, 320], fam.codes.map((c, i) => [c, 100 + i * 160, 326, 0.86]), { cx: 340 })}</div>
+        <div class="region-art">${stage([680, 320], fam.codes.map((c, i) => [c, 100 + i * 160, 294, 0.8]), { cx: 340 })}</div>
         <h3>${t().families[fam.id][0]}</h3><p>${t().families[fam.id][1]}</p>
-        <ul>${fam.codes.map((c) => `<li><a href="${heroUrl(c)}">${t().heroes[c].name}</a> <span class="code">${c}</span></li>`).join("")}</ul>
+        <ul>${fam.codes.map((c) => `<li><a href="${animalUrl(c)}">${t().animals[c].name}</a> <span class="code">${c}</span></li>`).join("")}</ul>
       </article>`).join("")}</div>
   </section>
   <section class="wrap block split">
@@ -77,9 +77,11 @@ function home() {
     const code = codeOf(mix);
     if (code === last) return;
     last = code;
-    art.innerHTML = narrow.matches ? stage([390, 400], [[code, 195, 378, 1.25, t().heroes[code].name]]) : stage([1200, 600], [[code, 860, 540, 1.7, t().heroes[code].name]]);
+    const wide = Math.max(1200, Math.round((600 * innerWidth) / art.clientHeight));
+    const small = Math.max(390, Math.round((400 * innerWidth) / art.clientHeight));
+    art.innerHTML = narrow.matches ? stage([small, 400], [[code, small / 2, 376, 1.15]]) : stage([wide, 600], [[code, wide * 0.717, 565, 1.7]]);
     main.querySelector(".hero").style.background = teamColor(code);
-    name.innerHTML = `<a href="${heroUrl(code)}">${t().heroes[code].name}</a> <span class="code">${code}</span>`;
+    name.innerHTML = `<a href="${animalUrl(code)}">${t().animals[code].name}</a> <span class="code">${code}</span>`;
   };
   main.querySelectorAll("input[type=range]").forEach((el) => {
     const axis = AXES.find((a) => a.id === el.dataset.axis);
@@ -113,8 +115,8 @@ function test() {
 
   const art = main.querySelector(".art"), form = main.querySelector("form");
   const drawArt = () => {
-    const energy = Object.keys(answers).length / QUESTIONS.length;
-    art.innerHTML = narrow.matches ? mystery([780, 300], 390, 286, 0.94, energy) : mystery([480, 760], 240, 600, 1.45, energy);
+    const progress = Object.keys(answers).length / QUESTIONS.length;
+    art.innerHTML = narrow.matches ? mystery([780, 300], 390, 284, 0.9, progress) : mystery([480, 760], 240, 570, 1.4, progress);
   };
 
   const progress = () => {
@@ -198,12 +200,12 @@ function test() {
   drawArt(); drawPage();
 }
 
-/* ---------- result and hero pages ---------- */
+/* ---------- result and animal pages ---------- */
 
 const list = (items) => `<ul>${items.map((i) => `<li>${i}</li>`).join("")}</ul>`;
 
 function profile(code) {
-  const pl = t().heroes[code], ui = t().ui;
+  const pl = t().animals[code], ui = t().ui;
   return `
     <section class="wrap block split"><h2>${ui.about1}</h2><div class="prose">${pl.body.map((b) => `<p>${b}</p>`).join("")}</div></section>
     <section class="wrap block pair"><div class="note-card good"><h2>${ui.good}</h2>${list(pl.good)}</div><div class="note-card careful"><h2>${ui.watch}</h2>${list(pl.watch)}</div>
@@ -215,18 +217,22 @@ function profile(code) {
       }).join("")}</div></section>`;
 }
 
-const heroArt = (code) => stage(narrow.matches ? [390, 330] : [1200, 420], [[code, narrow.matches ? 195 : 600, narrow.matches ? 312 : 396, narrow.matches ? 1.05 : 1.3, t().heroes[code].name]], { label: t().heroes[code].name });
+// The picture box always matches the strip on the page (see .hero-page-art), so nothing is cut off.
+const animalArt = (code) => {
+  const w = innerWidth, h = Math.min(Math.max(300, w * 0.34), 600), W = Math.round((420 * w) / h);
+  return stage([W, 420], [[code, W / 2, 398, 1.2]], { label: t().animals[code].name });
+};
 
 function result(raw) {
   const scores = decode(raw);
   if (!scores) return notFound(t().ui.badLink, t().ui.badLinkText);
-  const code = codeOf(scores), pl = t().heroes[code], ui = t().ui;
+  const code = codeOf(scores), pl = t().animals[code], ui = t().ui;
   const mine = store.get("result", "") === encode(scores);
   const close = closeCalls(scores);
 
   main.innerHTML = `
   <section class="hero-page-head fam-${familyOf(code).id}">
-    <div class="hero-page-art">${heroArt(code)}</div>
+    <div class="hero-page-art">${animalArt(code)}</div>
     <div class="wrap hero-page-title"><p>${mine ? ui.mine : ui.shared}</p>
       <h1 tabindex="-1">${pl.name}</h1><p class="line">${pl.line}</p>
       <p class="meta"><span class="code">${code}</span> ${ui.meta(scores.w >= 50, t().families[familyOf(code).id][0])}</p>
@@ -241,7 +247,7 @@ function result(raw) {
         <div class="bar-track"><i style="left:${Math.min(v, 50)}%;width:${Math.abs(v - 50)}%"></i><u style="left:${v}%"></u></div>
         <div class="ends"><span>${axisText(a).lo.label}</span><span>${axisText(a).hi.label}</span></div><p>${side.text}</p></div>`;
     }).join("")}
-    ${close.length ? `<p class="note">${close.map(({ axis, index }) => ui.close(lower(axisText(axis).name), `<a href="${heroUrl(flip(code, index))}">${t().heroes[flip(code, index)].name}</a>`)).join(" ")}</p>` : ""}</div>
+    ${close.length ? `<p class="note">${close.map(({ axis, index }) => ui.close(lower(axisText(axis).name), `<a href="${animalUrl(flip(code, index))}">${t().animals[flip(code, index)].name}</a>`)).join(" ")}</p>` : ""}</div>
   </section>${profile(code)}`;
 
   const status = main.querySelector(".status");
@@ -256,8 +262,8 @@ function result(raw) {
 }
 
 async function savePostcard(scores, code) {
-  const W = 1080, H = 1350, artH = 960, pl = t().heroes[code];
-  const svg = stage([675, 600], [[code, 337, 740, 2.35]], { size: `width="${W}" height="${artH}"` });
+  const W = 1080, H = 1350, artH = 960, pl = t().animals[code];
+  const svg = stage([675, 600], [[code, 337, 570, 1.85]], { size: `width="${W}" height="${artH}"` });
   const img = new Image();
   img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
   await img.decode();
@@ -277,19 +283,19 @@ async function savePostcard(scores, code) {
   }
   ctx.fillText(line, 72, y);
   ctx.fillStyle = "#ffc83d"; ctx.font = "600 36px 'Fredoka'";
-  ctx.fillText(`${code}, Sixteen Avengers`, 72, 1290);
+  ctx.fillText(`${code}, 16 Animals`, 72, 1290);
   const blob = await new Promise((ok, no) => canvas.toBlob((b) => (b ? ok(b) : no(new Error("no image"))), "image/png"));
   const a = Object.assign(document.createElement("a"), { href: URL.createObjectURL(blob), download: `${pl.name.toLowerCase().replaceAll(" ", "-")}.png` });
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 5000);
 }
 
-function heroPage(slug) {
+function animalPage(slug) {
   const code = String(slug).toUpperCase(), ui = t().ui;
-  if (!CODES.includes(code)) return notFound(ui.noHero, ui.noHeroText);
-  const pl = t().heroes[code];
+  if (!CODES.includes(code)) return notFound(ui.noAnimal, ui.noAnimalText);
+  const pl = t().animals[code];
   main.innerHTML = `<section class="hero-page-head fam-${familyOf(code).id}">
-    <div class="hero-page-art">${heroArt(code)}</div>
+    <div class="hero-page-art">${animalArt(code)}</div>
     <div class="wrap hero-page-title"><h1 tabindex="-1">${pl.name}</h1><p class="line">${pl.line}</p>
     <p class="meta"><span class="code">${code}</span> ${AXES.slice(0, 4).map((a, i) => lower(axisText(a)[code[i] === a.hi ? "hi" : "lo"].label)).join(", ")}</p>
     <p class="actions"><a class="btn" href="#/test">${ui.isItYou}</a></p></div></section>${profile(code)}`;
@@ -297,8 +303,8 @@ function heroPage(slug) {
 
 /* ---------- list, about, not found ---------- */
 
-function heroList() {
-  main.innerHTML = `<div class="wrap page"><h1 tabindex="-1">${t().ui.allHeroes}</h1>
+function animalList() {
+  main.innerHTML = `<div class="wrap page"><h1 tabindex="-1">${t().ui.allAnimals}</h1>
     ${FAMILIES.map((fam) => `<section class="block fam-${fam.id}"><h2>${t().families[fam.id][0]}</h2><p class="lede">${t().families[fam.id][1]}</p>
       <div class="cards">${fam.codes.map((c) => card(c)).join("")}</div></section>`).join("")}</div>`;
 }
@@ -316,13 +322,12 @@ function about() {
 }
 
 function notFound(title = t().ui.lost, text = t().ui.lostText) {
-  main.innerHTML = `<div class="wrap page"><svg class="lost-face" viewBox="-60 -60 120 120" aria-hidden="true"><circle r="54" fill="#ffd35c"/>${face(0, -2, 1.5)}</svg><h1 tabindex="-1">${title}</h1><p class="lede">${text}</p><p class="actions"><a class="btn" href="#/test">${t().ui.start}</a><a class="btn quiet" href="#/heroes">${t().ui.seeAll}</a></p></div>`;
+  main.innerHTML = `<div class="wrap page"><svg class="lost-face" viewBox="-60 -60 120 120" aria-hidden="true"><circle r="54" fill="#ffd35c"/>${face(0, -2, 1.5)}</svg><h1 tabindex="-1">${title}</h1><p class="lede">${text}</p><p class="actions"><a class="btn" href="#/test">${t().ui.start}</a><a class="btn quiet" href="#/animals">${t().ui.seeAll}</a></p></div>`;
 }
 
 /* ---------- router ---------- */
 
-// The old "place" addresses still work, in case someone shared one.
-const ROUTES = { "": home, test, result, hero: heroPage, heroes: heroList, about, place: heroPage, places: heroList };
+const ROUTES = { "": home, test, result, animal: animalPage, animals: animalList, about };
 let first = true;
 
 // Everything outside <main>: header, footer and the page's own metadata.
@@ -345,7 +350,7 @@ function render() {
   document.querySelectorAll("header nav a").forEach((a) => {
     a.getAttribute("href") === `#/${name}` ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current");
   });
-  document.title = name ? `${main.querySelector("h1").textContent} | Sixteen Avengers` : t().ui.title;
+  document.title = name ? `${main.querySelector("h1").textContent} | 16 Animals` : t().ui.title;
 }
 
 function route() {

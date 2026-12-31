@@ -1,10 +1,10 @@
-# Sixteen Avengers
+# 16 Animals
 
-An unofficial fan quiz in English and Bahasa Indonesia. Answer forty statements and find out which Avenger is most like you.
+A cute personality test in English and Bahasa Indonesia. Answer forty statements and meet one of sixteen little animals.
 
-**Live:** https://wennyanto.github.io/sixteen-avengers/
+**Live:** https://wennyanto.github.io/16-animals/
 
-Forty statements give five scores. The first four choose the Avenger, and the last one shows the mood.
+Forty statements give five scores. The first four choose the animal, and the last one shows the mood.
 
 | Score | One side | Other side |
 | --- | --- | --- |
@@ -29,7 +29,7 @@ npm test    # needs Node 20 or later
 - `js/questions.js`: which score each statement changes, in the same order as the words
 - `js/teams.js`: the four teams
 - `js/score.js`: scoring and result links
-- `js/heroes.js`, `js/face.js`: the stickers and backgrounds
+- `js/animals.js`, `js/face.js`: the drawings
 - `js/app.js`: pages and routing
 
 The site follows the visitor's browser language until they pick one. `npm test` fails if a translation is missing.
@@ -40,6 +40,6 @@ GitHub Pages serves the `main` branch, so pushing to `main` publishes the site.
 
 Made for fun, and not scientifically validated. Inspired by the four-letter type tradition. Not affiliated with 16Personalities, NERIS Analytics or The Myers-Briggs Company. 
 
-Character names belong to Marvel. This project is not connected to, made by or approved by Marvel or Disney, and it does not use their artwork. The statements, descriptions and stickers are original.
+All animals, statements and descriptions are original.
 
 Fonts: Fredoka and Nunito, under the SIL Open Font License (see `fonts/`).
