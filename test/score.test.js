@@ -1,12 +1,12 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { AXES, QUESTIONS, PER_PAGE } from "../js/questions.js";
-import { FAMILIES, PLACES } from "../js/places.js";
+import { AXES, QUESTIONS, PER_PAGE, SCALE } from "../js/questions.js";
+import { FAMILIES, CODES as codes } from "../js/places.js";
+import { LANGS } from "../js/i18n.js";
 import { LANDMARKS } from "../js/landmarks.js";
 import { scene } from "../js/scene.js";
 import { score, codeOf, scoresOf, encode, decode, flip, closeCalls } from "../js/score.js";
 
-const codes = Object.keys(PLACES);
 const all = (fn) => Object.fromEntries(QUESTIONS.map((q) => [q.id, fn(q)]));
 
 test("statements are balanced across scales, directions and pages", () => {
@@ -41,12 +41,28 @@ test("neighbors differ by one letter and close calls are sorted", () => {
   assert.deepEqual(closeCalls({ e: 55, n: 90, t: 48, j: 44, w: 50 }).map((c) => c.axis.id), ["t", "e", "j"]);
 });
 
-test("every place has full content, a region, a landmark and a clean drawing", () => {
-  assert.deepEqual(FAMILIES.flatMap((f) => f.codes).sort(), [...codes].sort());
+test("every place has a landmark and a clean drawing", () => {
+  assert.equal(new Set(codes).size, 16);
+  assert.equal(FAMILIES.length, 4);
   for (const code of codes) {
-    const p = PLACES[code];
-    assert.ok(p.name && p.line && p.work && p.people && p.body.length === 2 && p.strengths.length === 3 && p.watch.length === 3 && LANDMARKS[code]);
+    assert.ok(LANDMARKS[code]);
     assert.doesNotMatch(scene(scoresOf(code)), /NaN|undefined/);
   }
-  for (const v of [0, 35, 50, 65, 100]) assert.doesNotMatch(scene({ e: v, n: v, t: v, j: v, w: v }), /NaN|undefined/);
+  for (const v of [0, 35, 41, 50, 65, 100]) assert.doesNotMatch(scene({ e: v, n: v, t: v, j: v, w: v }, { landmark: false }), /NaN|undefined/);
+});
+
+// Same keys, same list lengths, nothing empty: a missing translation fails here.
+const shape = (v) => (typeof v === "function" ? "fn" : Array.isArray(v) ? v.map(shape) : v && typeof v === "object"
+  ? Object.fromEntries(Object.keys(v).sort().map((k) => [k, shape(v[k])])) : typeof v === "string" && v.trim() ? "text" : "EMPTY");
+
+test("both languages are complete and match", () => {
+  assert.deepEqual(shape(LANGS.id), shape(LANGS.en));
+  assert.doesNotMatch(JSON.stringify(shape(LANGS.en)), /EMPTY/);
+  for (const l of Object.values(LANGS)) {
+    assert.equal(l.questions.length, QUESTIONS.length);
+    assert.equal(new Set(l.questions).size, QUESTIONS.length);
+    assert.equal(l.scale.length, SCALE.length);
+    assert.deepEqual(Object.keys(l.places).sort(), [...codes].sort());
+    assert.deepEqual(Object.keys(l.axes), AXES.map((a) => a.id));
+  }
 });

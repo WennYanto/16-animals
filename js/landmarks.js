@@ -1,87 +1,87 @@
-// One landmark per place. Each stands on y=0, is roughly 160 units tall and
-// takes its colors from the scene, so it darkens at night with everything else.
-const r = (x, y, w, h, fill, rx = 0) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}" rx="${rx}"/>`;
-const p = (points, fill) => `<polygon points="${points}" fill="${fill}"/>`;
+// One little character per place. Each stands on y=0, is roughly 160 units tall
+// and takes its colors from the scene, so it gets darker at night like the rest.
+import { face } from "./face.js";
+
+const r = (x, y, w, h, fill, rx = 5) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}" rx="${rx}"/>`;
+const p = (points, fill, round = 6) => `<polygon points="${points}" fill="${fill}" stroke="${fill}" stroke-width="${round}" stroke-linejoin="round"/>`;
 const o = (cx, cy, rad, fill) => `<circle cx="${cx}" cy="${cy}" r="${rad}" fill="${fill}"/>`;
 const d = (path, fill) => `<path d="${path}" fill="${fill}"/>`;
 const l = (path, stroke, w = 4) => `<path d="${path}" fill="none" stroke="${stroke}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const fade = (opacity, inner) => `<g opacity="${opacity}">${inner}</g>`;
 const times = (n, fn) => Array.from({ length: n }, (_, i) => fn(i)).join("");
-const arch = (x, y, w, h, fill) => d(`M${x} ${y}v${-(h - w / 2)}a${w / 2} ${w / 2} 0 0 1 ${w} 0v${h - w / 2}z`, fill);
+const flower = (x, y, petal, mid) => times(5, (i) => o(Math.round(x + 5 * Math.cos(i * 1.257)), Math.round(y + 5 * Math.sin(i * 1.257)), 4, petal)) + o(x, y, 3, mid);
+const heart = (x, y, s, fill) => `<path transform="translate(${x} ${y}) scale(${s})" d="M0 6C-14 -4 -8 -14 0 -7C8 -14 14 -4 0 6z" fill="${fill}"/>`;
 
 export const LANDMARKS = {
-  INTJ: (c) => // observatory
-    r(-50, -66, 100, 66, c.wall) + r(-58, -74, 116, 10, c.dark) + d("M-50 -74a50 50 0 0 1 100 0z", c.accent) +
-    p("2,-122 18,-120 24,-74 4,-74", c.dark) + p("8,-104 44,-142 54,-132 18,-94", c.white) +
-    arch(-10, 0, 20, 34, c.dark) + r(-38, -48, 12, 16, c.lit) + r(26, -48, 12, 16, c.lit),
+  INTJ: (c) => // star tower
+    d("M-52 -76a52 52 0 0 1 104 0z", c.accent) + `<g transform="rotate(38 14 -104)">${r(2, -152, 24, 58, c.white, 8)}${r(-1, -156, 30, 12, c.sun, 6)}</g>` +
+    r(-50, -72, 100, 74, c.wall, 16) + r(-58, -82, 116, 15, c.dark, 7) + face(0, -40, 1.1) + p("-44,-146 -40,-137 -31,-137 -38,-131 -35,-122 -44,-127 -53,-122 -50,-131 -57,-137 -48,-137", c.sun, 3),
 
   INTP: (c) => // windmill
-    p("-34,0 34,0 21,-100 -21,-100", c.wall) + d("M-25 -100a25 24 0 0 1 50 0z", c.roof) + arch(-9, 0, 18, 30, c.dark) +
-    r(-6, -62, 12, 14, c.lit) +
-    `<g transform="translate(0 -104) rotate(24)">${times(4, (i) => `<g transform="rotate(${i * 90})">${r(-2, -70, 4, 70, c.wood)}${r(2, -68, 15, 48, c.white)}</g>`)}</g>` + o(0, -104, 6, c.dark),
+    p("-36,0 36,0 25,-96 -25,-96", c.wall, 10) + d("M-32 -96a32 30 0 0 1 64 0z", c.accent) +
+    `<g transform="translate(0 -108) rotate(45)">${times(4, (i) => `<g transform="rotate(${i * 90})">${r(-2.5, -62, 5, 62, c.wood, 2)}${r(1, -62, 19, 42, c.white, 6)}</g>`)}</g>` + o(0, -108, 8, c.sun) + face(0, -42, 0.98),
 
-  ENTJ: (c) => // viaduct with a train
-    r(-100, -88, 200, 14, c.shade) + times(4, (i) => d(`M${-100 + i * 50} 0v-78h50v78h-9v-38a16 16 0 0 0 -32 0v38z`, c.wall)) +
-    r(-62, -114, 48, 24, c.accent, 4) + r(-10, -114, 48, 24, c.accent, 4) + d("M42 -90v-24h20q16 6 18 24z", c.accent) +
-    times(3, (i) => r(-57 + i * 14, -108, 9, 9, c.lit)) + times(3, (i) => r(-5 + i * 14, -108, 9, 9, c.lit)) + r(50, -108, 12, 9, c.lit),
+  ENTJ: (c) => // a happy train on a bridge
+    times(4, (i) => d(`M${-104 + i * 52} 0v-62h52v62h-9v-22a17 17 0 0 0 -34 0v22z`, c.wall)) + r(-108, -72, 216, 14, c.shade, 6) +
+    r(-100, -112, 56, 36, c.water, 9) + r(-92, -104, 16, 14, c.lit, 4) + r(-68, -104, 16, 14, c.lit, 4) + r(-46, -84, 14, 5, c.dark, 2) +
+    r(30, -146, 14, 24, c.dark, 4) + fade(.75, o(38, -160, 9, c.white) + o(26, -174, 12, c.white)) + r(-34, -128, 92, 52, c.accent, 18) + face(14, -104, 0.95) + times(5, (i) => o(-88 + i * 34, -75, 8, c.dark)),
 
   ENTP: (c) => // signpost
-    r(-5, -150, 10, 150, c.wood) + p("-4,-146 52,-146 66,-133 52,-120 -4,-120", c.accent) + p("4,-114 -54,-114 -68,-101 -54,-88 4,-88", c.wall) +
-    p("-4,-82 40,-82 54,-69 40,-56 -4,-56", c.sun) + p("4,-50 -34,-50 -46,-39 -34,-28 4,-28", c.water) + o(0, -154, 8, c.dark),
+    r(-6, -160, 12, 160, c.wood, 5) + p("-46,-152 46,-152 64,-128 46,-104 -46,-104", c.accent) + face(2, -132, 0.95) +
+    p("40,-88 -40,-88 -56,-75 -40,-62 40,-62", c.sun) + p("-28,-48 28,-48 42,-37 28,-26 -28,-26", c.water) + o(0, -164, 9, c.sun) + flower(-20, -4, c.white, c.sun) + flower(24, -4, c.pink, c.sun),
 
   INFJ: (c) => // lighthouse
-    p("6,-140 150,-176 150,-104", c.sun).replace("/>", ' opacity=".28"/>') + p("-6,-140 -150,-176 -150,-104", c.sun).replace("/>", ' opacity=".28"/>') +
-    p("-28,0 28,0 17,-120 -17,-120", c.wall) + p("-25,-30 25,-30 22,-60 -22,-60", c.accent) + p("-20,-88 20,-88 17.5,-114 -17.5,-114", c.accent) +
-    r(-24, -126, 48, 7, c.dark) + r(-13, -150, 26, 25, c.lit) + p("-18,-150 18,-150 0,-170", c.dark) + arch(-8, 0, 16, 24, c.dark),
+    fade(.35, p("10,-146 150,-180 150,-112", c.sun) + p("-10,-146 -150,-180 -150,-112", c.sun)) +
+    p("-40,0 40,0 27,-116 -27,-116", c.wall, 10) + p("-40,0 40,0 37.5,-24 -37.5,-24", c.accent, 9) + p("-29,-96 29,-96 27,-116 -27,-116", c.accent, 9) +
+    r(-36, -130, 72, 11, c.dark, 5) + r(-18, -158, 36, 29, c.lit, 6) + d("M-25 -156a25 23 0 0 1 50 0z", c.accent) + o(0, -181, 5, c.sun) + face(0, -66, 1.02),
 
   INFP: (c) => // treehouse
-    p("-13,0 13,0 9,-70 -9,-70", c.wood) + o(-42, -104, 36, c.leaf) + o(42, -106, 36, c.leaf) + o(0, -138, 42, c.leaf) + o(-14, -148, 20, c.leafLight) +
-    r(-42, -70, 84, 8, c.wood) + r(-28, -108, 56, 38, c.wall) + p("-36,-108 36,-108 0,-136", c.accent) + r(-18, -98, 14, 16, c.lit) + arch(6, -70, 14, 26, c.dark) +
-    l("M20 -62V0M34 -62V0", c.wall, 3) + times(5, (i) => l(`M20 ${-52 + i * 11}H34`, c.wall, 3)),
+    p("-13,0 13,0 9,-66 -9,-66", c.wood) + o(-52, -106, 38, c.leaf) + o(52, -108, 38, c.leaf) + o(0, -146, 48, c.leaf) + o(-18, -160, 22, c.leafLight) + o(58, -118, 14, c.leafLight) +
+    r(-50, -66, 100, 10, c.wood) + r(-38, -114, 76, 50, c.wall, 10) + p("-44,-114 44,-114 0,-144", c.accent, 9) + face(0, -92, 0.95) +
+    l("M22 -54V0M38 -54V0", c.wall, 3) + times(4, (i) => l(`M22 ${-44 + i * 12}H38`, c.wall, 3)) + heart(0, -122, 0.8, c.pink),
 
   ENFJ: (c) => // campfire and tents
-    p("-100,0 -20,0 -60,-66", c.accent) + p("-72,0 -48,0 -60,-42", c.dark) + p("40,0 104,0 72,-54", c.wall) + p("62,0 82,0 72,-34", c.dark) +
-    d("M10 -4c-24 -4 -26 -28 -10 -44c0 10 6 12 8 6c2 -12 -2 -20 6 -32c4 18 24 28 20 50c-2 14 -12 20 -24 20z", c.sun) +
-    d("M11 -4c-12 -2 -12 -16 -2 -26c6 10 14 12 12 20c-2 5 -6 6 -10 6z", c.accent) + l("M-12 0L32 -8M32 0L-12 -8", c.wood, 7),
+    p("-112,0 -52,0 -82,-58", c.water, 8) + p("-91,0 -73,0 -82,-34", c.dark, 4) + p("56,0 116,0 86,-58", c.pink, 8) + p("77,0 95,0 86,-34", c.dark, 4) +
+    d("M0 -6c-44 -2 -46 -46 -24 -72c2 12 8 16 13 11c-1 -24 4 -46 22 -62c-1 26 30 40 33 76c2 30 -16 48 -44 47z", c.accent) +
+    d("M2 -8c-30 -1 -32 -34 -14 -52c6 10 12 6 16 -10c14 16 26 26 24 42c-2 14 -12 20 -26 20z", c.sun) + face(2, -36, 0.8) + l("M-30 0L34 -9M34 0L-30 -9", c.wood, 9),
 
   ENFP: (c) => // kites over a hill
-    d("M-96 2Q0 -58 96 2z", c.leafLight) + l("M-8 -28C-30 -70 -20 -110 -56 -148", c.white, 2) + l("M10 -28C30 -70 10 -110 50 -172", c.white, 2) +
-    p("-56,-186 -34,-160 -56,-122 -78,-160", c.accent) + p("-56,-186 -56,-122 -78,-160", c.sun) + p("52,-214 78,-184 50,-144 26,-184", c.water) + p("52,-214 50,-144 26,-184", c.white) +
-    o(-8, -50, 7, c.wood) + p("-16,-26 0,-26 -4,-44 -12,-44", c.accent) + o(12, -50, 7, c.wood) + p("4,-26 20,-26 16,-44 8,-44", c.dark),
+    d("M-100 3Q0 -58 100 3z", c.leafLight) + l("M-14 -36C-34 -66 -26 -94 -46 -112", c.white, 2.5) + l("M14 -36C44 -70 30 -110 62 -138", c.white, 2.5) +
+    p("-46,-206 -8,-164 -46,-112 -84,-164", c.accent, 9) + face(-46, -168, 0.9) + p("62,-194 86,-168 62,-136 38,-168", c.sun, 7) + face(62, -171, 0.56) +
+    times(3, (i) => heart(-50 + (i % 2) * 12, -96 + i * 15, 0.65, c.pink)) + flower(-52, -16, c.white, c.sun) + flower(50, -17, c.pink, c.sun) +
+    o(-14, -48, 9, c.wall) + r(-22, -40, 16, 20, c.water, 7) + o(14, -48, 9, c.wall) + r(6, -40, 16, 20, c.pink, 7),
 
-  ISTJ: (c) => // clocktower
-    r(-27, -128, 54, 128, c.wall) + r(-34, -10, 68, 10, c.shade) + r(-32, -134, 64, 8, c.dark) + p("-28,-134 28,-134 0,-176", c.roof) +
-    o(0, -102, 19, c.dark) + o(0, -102, 15, c.lit) + l("M0 -102V-112M0 -102H7", c.dark, 3) + r(-13, -70, 8, 18, c.lit) + r(5, -70, 8, 18, c.lit) + arch(-10, 0, 20, 34, c.dark),
+  ISTJ: (c) => // clock tower
+    r(-34, -140, 68, 142, c.wall, 12) + r(-42, -10, 84, 12, c.shade) + p("-36,-142 36,-142 0,-178", c.accent, 9) + r(-41, -146, 82, 11, c.dark) + o(0, -182, 6, c.sun) +
+    o(0, -108, 25, c.dark) + o(0, -108, 20, c.lit) + l("M0 -108V-121M0 -108H9", c.dark, 4) + face(0, -54, 1.1),
 
-  ISTP: (c) => // boathouse
-    d("M-110 0q110 -16 220 0v10h-220z", c.water) + times(4, (i) => r(-52 + i * 30, -26, 6, 28, c.wood)) + r(-60, -32, 104, 8, c.wood) + r(-52, -78, 88, 46, c.accent) +
-    p("-62,-78 46,-78 28,-112 -44,-112", c.dark) + r(-40, -66, 20, 18, c.lit) + r(-6, -68, 30, 36, c.dark) + d("M52 -8h52q-8 18 -20 18h-14q-14 0 -18 -18z", c.wall) + l("M78 -8V-26", c.wood, 3),
+  ISTP: (c) => // boat house
+    d("M-114 0q114 -16 228 0v10h-228z", c.water) + times(4, (i) => r(-54 + i * 30, -26, 8, 28, c.wood, 3)) + r(-64, -34, 114, 11, c.wood) + r(-54, -88, 94, 56, c.accent, 12) +
+    p("-60,-88 46,-88 28,-116 -42,-116", c.dark, 9) + face(-7, -62, 1.1) + d("M52 -10h58q-8 20 -20 20h-18q-14 0 -20 -20z", c.wall) + l("M80 -10V-44", c.wood, 4) + p("84,-42 102,-18 84,-18", c.white, 4),
 
   ESTJ: (c) => // town hall
-    r(-74, -62, 148, 62, c.wall) + p("-46,-62 46,-62 0,-98", c.accent) + r(-80, -8, 160, 8, c.shade) + times(4, (i) => r(-40 + i * 23, -60, 10, 52, c.white)) +
-    r(-68, -48, 12, 24, c.lit) + r(56, -48, 12, 24, c.lit) + r(-7, -40, 14, 32, c.dark) + l("M0 -96V-150", c.dark, 4) + p("2,-150 42,-139 2,-126", c.sun),
+    r(-80, -68, 160, 70, c.wall, 10) + p("-52,-70 52,-70 0,-106", c.accent, 9) + r(-88, -10, 176, 12, c.shade) + times(4, (i) => r([-70, -50, 40, 60][i], -62, 11, 52, c.white, 5)) +
+    face(0, -42, 1.1) + l("M0 -106V-158", c.dark, 4) + p("4,-156 40,-145 4,-133", c.sun, 5) + heart(0, -82, 1, c.white),
 
-  ESTP: (c) => // market stalls
-    [[-62, c.accent], [4, c.water], [64, c.sun]].map(([x, color], k) => {
-      const h = k === 1 ? 92 : 72;
-      return r(x - 26, -h, 4, h, c.wood) + r(x + 22, -h, 4, h, c.wood) + r(x - 28, -32, 56, 32, c.wood) + times(4, (i) => o(x - 18 + i * 12, -36, 6, i % 2 ? c.accent : c.leafLight)) +
-        times(4, (i) => d(`M${x - 32 + i * 16} ${-h - 16}h16v22a8 8 0 0 1 -16 0z`, i % 2 ? c.white : color));
-    }).join(""),
+  ESTP: (c) => // market stall
+    r(-68, -96, 7, 96, c.wood, 3) + r(61, -96, 7, 96, c.wood, 3) + times(8, (i) => o(-53 + i * 15, -54, 10, [c.accent, c.sun, c.leafLight][i % 3])) + r(-74, -50, 148, 52, c.wood, 10) + r(-66, -43, 132, 38, c.wall, 8) + face(0, -28, 1) +
+    times(6, (i) => d(`M${-84 + i * 28} -118h28v28a14 14 0 0 1 -28 0z`, i % 2 ? c.white : c.pink)) + r(-86, -126, 172, 14, c.accent, 7),
 
-  ISFJ: (c) => // cottage
-    r(28, -112, 14, 40, c.roof) + o(38, -126, 8, c.white).replace("/>", ' opacity=".6"/>') + o(48, -144, 12, c.white).replace("/>", ' opacity=".45"/>') +
-    r(-56, -56, 112, 56, c.wall) + p("-70,-54 70,-54 40,-100 -40,-100", c.accent) + r(-42, -42, 24, 22, c.lit) + r(20, -42, 24, 22, c.lit) + l("M-30 -42V-20M32 -42V-20", c.wall, 3) +
-    arch(-10, 0, 20, 38, c.dark) + times(5, (i) => o(-60 + i * 9, -5, 7, i % 2 ? c.leafLight : c.leaf)) + times(5, (i) => o(26 + i * 9, -5, 7, i % 2 ? c.leaf : c.leafLight)),
+  ISFJ: (c) => // cozy cottage
+    r(28, -126, 18, 44, c.roof) + fade(.7, heart(38, -142, 1.1, c.white) + heart(52, -164, 1.5, c.white)) + r(-60, -62, 120, 64, c.wall, 14) + p("-68,-60 68,-60 38,-104 -38,-104", c.accent, 12) +
+    face(0, -34, 1.2) + times(3, (i) => flower(-62 + i * 13, -5, i % 2 ? c.sun : c.pink, c.white)) + times(3, (i) => flower(38 + i * 13, -5, i % 2 ? c.sun : c.pink, c.white)),
 
-  ISFP: (c) => // glasshouse
-    d("M-64 0v-54q0 -58 64 -58t64 58v54z", c.lit).replace("/>", ' opacity=".8"/>') + o(-36, -22, 17, c.leaf) + o(-22, -42, 14, c.leafLight) + o(34, -24, 18, c.leaf) + o(40, -46, 11, c.accent) + o(-42, -44, 6, c.accent) + o(20, -10, 9, c.leafLight) +
-    l("M-64 0V-54Q-64 -112 0 -112T64 -54V0M-34 0V-100M34 0V-100M-64 -54H64", c.white, 4) + r(-12, -44, 24, 44, c.white) + r(-7, -38, 14, 34, c.lit) + r(-70, -5, 140, 6, c.wood),
+  ISFP: (c) => // greenhouse
+    fade(.85, d("M-70 0v-56q0 -64 70 -64t70 64v56z", c.glass)) + o(-46, -20, 18, c.leaf) + o(-38, -42, 13, c.leafLight) + o(46, -20, 18, c.leaf) + o(38, -42, 13, c.leafLight) + flower(-50, -50, c.pink, c.sun) + flower(50, -50, c.accent, c.sun) + flower(-54, -22, c.white, c.sun) + flower(54, -22, c.pink, c.sun) +
+    l("M-70 0V-56Q-70 -120 0 -120T70 -56V0M-70 -62H70M0 -120V-62", c.white, 5) + r(-28, -52, 56, 54, c.white, 14) + face(0, -28, 0.92) + r(-78, -6, 156, 9, c.wood) + heart(0, -130, 1.2, c.pink),
 
-  ESFJ: (c) => // orchard and a long table
-    [[-66, 1], [66, 1], [0, 1.15]].map(([x, s]) => `<g transform="translate(${x} -4) scale(${s})">${r(-5, -48, 10, 48, c.wood)}${o(0, -78, 40, c.leaf)}${o(-12, -88, 20, c.leafLight)}${[[-22, -66], [6, -58], [24, -80], [2, -98], [-20, -94]].map(([a, b]) => o(a, b, 6, c.accent)).join("")}</g>`).join("") +
-    r(-56, -26, 112, 8, c.white) + l("M-46 -18V2M46 -18V2", c.wood, 5) + times(4, (i) => o(-36 + i * 24, -31, 5, i % 2 ? c.sun : c.accent)),
+  ESFJ: (c) => // fruit garden
+    [-72, 72].map((x) => `<g transform="translate(${x} 0) scale(.8)">${r(-6, -46, 12, 48, c.wood)}${o(0, -76, 40, c.leaf)}${o(-12, -88, 18, c.leafLight)}${[[-22, -62], [16, -56], [22, -86]].map(([a, b]) => o(a, b, 7, c.accent)).join("")}</g>`).join("") +
+    r(-9, -56, 18, 58, c.wood) + o(0, -100, 54, c.leafMid) + o(-20, -122, 20, c.leafLight) + [[-38, -84], [40, -92], [18, -138], [-32, -128], [0, -62]].map(([a, b]) => o(a, b, 8, c.accent)).join("") + face(0, -98, 1.15) +
+    p("16,-24 52,-24 47,0 21,0", c.wood) + times(3, (i) => o(24 + i * 10, -27, 7, i % 2 ? c.sun : c.accent)),
 
-  ESFP: (c) => // ferris wheel
-    l("M0 -92L-42 0M0 -92L42 0", c.dark, 7) + `<circle cy="-92" r="66" fill="none" stroke="${c.white}" stroke-width="6"/>` +
-    times(4, (i) => { const a = (i * Math.PI) / 4 + 0.2, x = Math.round(66 * Math.cos(a)), y = Math.round(66 * Math.sin(a)); return l(`M${-x} ${-92 - y}L${x} ${-92 + y}`, c.white, 2); }) +
-    times(8, (i) => { const a = (i * Math.PI) / 4 + 0.2, x = Math.round(66 * Math.cos(a)), y = Math.round(-92 + 66 * Math.sin(a)); return d(`M${x - 11} ${y}h22v5a11 11 0 0 1 -22 0z`, [c.accent, c.sun, c.water][i % 3]); }) + o(0, -92, 9, c.sun),
+  ESFP: (c) => // fun fair
+    l("M0 -96L-44 0M0 -96L44 0", c.dark, 8) + `<circle cy="-96" r="70" fill="none" stroke="${c.white}" stroke-width="7"/>` +
+    times(4, (i) => { const a = (i * Math.PI) / 4 + 0.2, x = Math.round(70 * Math.cos(a)), y = Math.round(70 * Math.sin(a)); return l(`M${-x} ${-96 - y}L${x} ${-96 + y}`, c.white, 3); }) +
+    times(8, (i) => { const a = (i * Math.PI) / 4 + 0.2, x = Math.round(70 * Math.cos(a)), y = Math.round(-96 + 70 * Math.sin(a)); return d(`M${x - 13} ${y - 2}h26v5a13 13 0 0 1 -26 0z`, [c.accent, c.sun, c.water, c.pink][i % 4]); }) + o(0, -96, 33, c.sun) + face(0, -99, 0.98),
 };

@@ -17,13 +17,13 @@ export function score(answers) {
 // An exact 50 has to land somewhere, so it goes to the `hi` pole.
 // The result page tells the reader when a scale is this close.
 export function codeOf(scores) {
-  return AXES.slice(0, 4).map((a) => (scores[a.id] >= 50 ? a.hi : a.lo).letter).join("");
+  return AXES.slice(0, 4).map((a) => (scores[a.id] >= 50 ? a.hi : a.lo)).join("");
 }
 
 export function scoresOf(code, strength = 100) {
   const out = { w: 78 };
   AXES.slice(0, 4).forEach((a, i) => {
-    out[a.id] = code[i] === a.hi.letter ? strength : 100 - strength;
+    out[a.id] = code[i] === a.hi ? strength : 100 - strength;
   });
   return out;
 }
@@ -40,7 +40,7 @@ export function decode(str) {
 
 export function flip(code, index) {
   const a = AXES[index];
-  const other = code[index] === a.hi.letter ? a.lo.letter : a.hi.letter;
+  const other = code[index] === a.hi ? a.lo : a.hi;
   return code.slice(0, index) + other + code.slice(index + 1);
 }
 
