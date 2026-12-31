@@ -4,7 +4,7 @@ export const AXES = [
   { id: "n", hi: "N", lo: "S" },
   { id: "t", hi: "T", lo: "F" },
   { id: "j", hi: "J", lo: "P" },
-  { id: "w", hi: "", lo: "" }, // changes the weather, adds no letter
+  { id: "w", hi: "", lo: "" }, // shows the mood, adds no letter
 ];
 
 // [axis, direction], in the same order as `questions` in js/lang. Direction 1 means agreeing moves you toward `hi`.

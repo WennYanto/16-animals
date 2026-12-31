@@ -1,4 +1,4 @@
-// The four lands. Names and descriptions live in js/lang.
+// The four teams. Names and descriptions live in js/lang.
 export const FAMILIES = [
   { id: "NT", codes: ["INTJ", "INTP", "ENTJ", "ENTP"] },
   { id: "NF", codes: ["INFJ", "INFP", "ENFJ", "ENFP"] },

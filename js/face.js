@@ -1,4 +1,4 @@
-// The little face used all over the world. Eyes sit around (x, y).
+// The little face that every hero shares. Eyes sit around (x, y).
 export function face(x, y, s = 1, { asleep = false, ink = "#3b2a5c", blush = "#ff8fae" } = {}) {
   const eyes = asleep
     ? `<path d="M-19 0q6 6 12 0M7 0q6 6 12 0" fill="none" stroke="${ink}" stroke-width="3" stroke-linecap="round"/>`

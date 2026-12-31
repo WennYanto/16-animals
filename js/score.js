@@ -3,7 +3,7 @@ import { AXES, QUESTIONS } from "./questions.js";
 const IDS = AXES.map((a) => a.id);
 
 // answers: { [questionId]: -3..3 }. Unanswered statements count as neutral,
-// which lets the landscape update while the test is still in progress.
+// so a half-finished test still gives a valid score.
 export function score(answers) {
   const sum = {}, max = {};
   for (const id of IDS) sum[id] = max[id] = 0;

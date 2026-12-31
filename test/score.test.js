@@ -1,10 +1,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { AXES, QUESTIONS, PER_PAGE, SCALE } from "../js/questions.js";
-import { FAMILIES, CODES as codes } from "../js/places.js";
+import { FAMILIES, CODES as codes } from "../js/teams.js";
 import { LANGS } from "../js/i18n.js";
-import { LANDMARKS } from "../js/landmarks.js";
-import { scene } from "../js/scene.js";
+import { HEROES, stage, mystery } from "../js/heroes.js";
 import { score, codeOf, scoresOf, encode, decode, flip, closeCalls } from "../js/score.js";
 
 const all = (fn) => Object.fromEntries(QUESTIONS.map((q) => [q.id, fn(q)]));
@@ -19,7 +18,7 @@ test("agreeing with everything lands exactly in the middle", () => {
   assert.deepEqual(score(all(() => 3)), { e: 50, n: 50, t: 50, j: 50, w: 50 });
 });
 
-test("all sixteen places are reachable by answering", () => {
+test("all sixteen heroes are reachable by answering", () => {
   const seen = new Set();
   for (const code of codes) {
     const want = scoresOf(code);
@@ -41,14 +40,11 @@ test("neighbors differ by one letter and close calls are sorted", () => {
   assert.deepEqual(closeCalls({ e: 55, n: 90, t: 48, j: 44, w: 50 }).map((c) => c.axis.id), ["t", "e", "j"]);
 });
 
-test("every place has a landmark and a clean drawing", () => {
+test("every hero has a clean drawing", () => {
   assert.equal(new Set(codes).size, 16);
-  assert.equal(FAMILIES.length, 4);
-  for (const code of codes) {
-    assert.ok(LANDMARKS[code]);
-    assert.doesNotMatch(scene(scoresOf(code)), /NaN|undefined/);
-  }
-  for (const v of [0, 35, 41, 50, 65, 100]) assert.doesNotMatch(scene({ e: v, n: v, t: v, j: v, w: v }, { landmark: false }), /NaN|undefined/);
+  assert.deepEqual(Object.keys(HEROES).sort(), [...codes].sort());
+  for (const code of codes) assert.doesNotMatch(stage([340, 310], [[code, 170, 292, 1]]), /NaN|undefined/);
+  for (const energy of [0, 0.5, 1]) assert.doesNotMatch(mystery([480, 760], 240, 600, 1.4, energy), /NaN|undefined/);
 });
 
 // Same keys, same list lengths, nothing empty: a missing translation fails here.
@@ -62,7 +58,7 @@ test("both languages are complete and match", () => {
     assert.equal(l.questions.length, QUESTIONS.length);
     assert.equal(new Set(l.questions).size, QUESTIONS.length);
     assert.equal(l.scale.length, SCALE.length);
-    assert.deepEqual(Object.keys(l.places).sort(), [...codes].sort());
+    assert.deepEqual(Object.keys(l.heroes).sort(), [...codes].sort());
     assert.deepEqual(Object.keys(l.axes), AXES.map((a) => a.id));
   }
 });
